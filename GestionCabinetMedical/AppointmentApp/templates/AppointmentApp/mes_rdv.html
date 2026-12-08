@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Rendez-vous de {{ patient }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'list_patient' %}">← Tous les patients</a></p>
+<div class="toolbar">
+  <div>
+    <h1>Mes rendez-vous</h1>
+    <p class="subtitle" style="margin:0">{{ patient }} — né(e) le {{ patient.birth_date|date:"d/m/Y" }}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'prendre_rdv' patient.id %}">+ Prendre un rendez-vous</a>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Médecin</th><th>Durée</th><th>Statut</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for rdv in rendez_vous %}
+        <tr>
+          <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+          <td>{{ rdv.doctor }}</td>
+          <td>{{ rdv.duration_minutes }} min</td>
+          <td>{% include "AppointmentApp/_statut.html" %}</td>
+          <td class="actions">
+            {# Partie IV : {% url 'detail_rdv_patient' patient.id rdv.id %} — Partie V : get_absolute_url #}
+            <a class="btn" href="{{ rdv.get_absolute_url }}">Détails</a>
+
+            {# UpdateRdv : seulement tant que le rendez-vous est « En attente » #}
+            {% if rdv.status == rdv.Status.PENDING %}
+              <a class="btn" href="{% url 'update_rdv' patient.id rdv.id %}">Modifier</a>
+            {% else %}
+              <span class="btn disabled" title="Modification possible uniquement en attente">Modifier</span>
+            {% endif %}
+
+            {# Annuler : requête POST protégée par csrf_token ; disabled une fois annulé #}
+            <form method="post" action="{% url 'annuler_rdv' patient.id rdv.id %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-danger"{% if rdv.status == rdv.Status.CANCELLED %} disabled{% endif %}>Annuler</button>
+            </form>
+
+            <a class="btn btn-danger" href="{% url 'delete_rdv' patient.id rdv.id %}">Supprimer</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty">Aucun rendez-vous pour ce patient.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

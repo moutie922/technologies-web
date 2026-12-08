@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Supprimer le rendez-vous{% endblock %}
+{% block content %}
+<p><a href="{% url 'mes_rdv' patient.id %}">← Mes rendez-vous</a></p>
+<h1>Supprimer le rendez-vous</h1>
+
+<div class="card">
+  <p>Voulez-vous vraiment supprimer ce rendez-vous ? Cette action est définitive.</p>
+  <dl class="info" style="margin-bottom:18px">
+    <dt>Patient</dt><dd>{{ patient }}</dd>
+    <dt>Médecin</dt><dd>{{ rdv.doctor }}</dd>
+    <dt>Date</dt><dd>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</dd>
+    <dt>Statut</dt><dd>{% include "AppointmentApp/_statut.html" %}</dd>
+  </dl>
+  <form method="post" class="actions">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger-solid">Oui, supprimer</button>
+    <a class="btn" href="{% url 'mes_rdv' patient.id %}">Non, revenir</a>
+  </form>
+</div>
+{% endblock %}

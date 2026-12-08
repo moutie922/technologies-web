@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<h1>Gestion des rendez-vous</h1>
+<p class="subtitle">Front-Office du cabinet médical.</p>
+
+<div class="card">
+  <h2>Médecins</h2>
+  <p>{{ nb_medecins }} médecin{{ nb_medecins|pluralize }} et leurs spécialités.</p>
+  <a class="btn btn-primary" href="{% url 'list_medecin' %}">Voir les médecins</a>
+</div>
+
+<div class="card">
+  <h2>Patients</h2>
+  <p>{{ nb_patients }} patient{{ nb_patients|pluralize }} : choisir un patient pour consulter ou prendre ses rendez-vous.</p>
+  <a class="btn btn-primary" href="{% url 'list_patient' %}">Voir les patients</a>
+</div>
+
+<p class="muted">Exemple de vue simple : <a href="{% url 'bonjour' '3A50' %}">{% url 'bonjour' '3A50' %}</a></p>
+{% endblock %}

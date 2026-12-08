@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Rendez-vous du {{ rdv.appointment_date|date:"d/m/Y" }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'mes_rdv' patient.id %}">← Mes rendez-vous</a></p>
+<h1>Rendez-vous du {{ rdv.appointment_date|date:"d/m/Y à H:i" }}</h1>
+<p class="subtitle">{% include "AppointmentApp/_statut.html" %}</p>
+
+<div class="card">
+  <h2>Détails</h2>
+  <dl class="info">
+    <dt>Patient</dt><dd>{{ patient }}</dd>
+    <dt>Médecin</dt><dd><a href="{% url 'detail_medecin' rdv.doctor.id %}">{{ rdv.doctor }}</a></dd>
+    <dt>Date et heure</dt><dd>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</dd>
+    <dt>Durée</dt><dd>{{ rdv.duration_minutes }} minutes</dd>
+    <dt>Statut</dt><dd>{{ rdv.get_status_display }}</dd>
+    <dt>Motif</dt><dd>{{ rdv.reason|linebreaksbr }}</dd>
+    <dt>Ordonnance</dt>
+    <dd>
+      {% if rdv.prescription %}
+        <a href="{{ rdv.prescription.url }}" target="_blank" rel="noopener">Télécharger l'ordonnance (PDF)</a>
+      {% else %}
+        <span class="empty">Aucune ordonnance</span>
+      {% endif %}
+    </dd>
+    <dt>Créé le</dt><dd>{{ rdv.created_at|date:"d/m/Y H:i" }}</dd>
+    <dt>Modifié le</dt><dd>{{ rdv.updated_at|date:"d/m/Y H:i" }}</dd>
+  </dl>
+</div>
+
+{% if rdv.status == rdv.Status.PENDING %}
+  <a class="btn" href="{% url 'update_rdv' patient.id rdv.id %}">Modifier ce rendez-vous</a>
+{% endif %}
+{% endblock %}

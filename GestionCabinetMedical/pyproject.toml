@@ -1,0 +1,15 @@
+[project]
+name = "gestion-cabinet-medical"
+version = "1.0.0"
+description = "Étude de cas Django 5.2 — Gestion des rendez-vous d'un cabinet médical (3A50)"
+readme = "README.md"
+authors = [
+    { name = "abd moutie twil", email = "twil.abdmoutie@esprit.tn" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "django==5.2.*",
+]
+
+[tool.uv]
+package = false

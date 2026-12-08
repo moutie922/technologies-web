@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Médecins{% endblock %}
+{% block content %}
+<h1>Nos médecins</h1>
+<p class="subtitle">Liste des médecins et de leurs spécialités{% if version %} <span class="muted">— {{ version }}</span>{% endif %}.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Médecin</th><th>Spécialités</th><th>N° d'inscription</th><th>Téléphone</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for doctor in medecins %}
+        <tr>
+          <td><strong>{{ doctor }}</strong></td>
+          <td>
+            {% for specialty in doctor.specialties.all %}
+              <span class="tag">{{ specialty.name }}</span>
+            {% empty %}
+              <span class="empty">Aucune spécialité</span>
+            {% endfor %}
+          </td>
+          <td>{{ doctor.license_number }}</td>
+          <td>{{ doctor.phone }}</td>
+          <td><a class="btn" href="{% url 'detail_medecin' doctor.id %}">Détails</a></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty">Aucun médecin enregistré.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

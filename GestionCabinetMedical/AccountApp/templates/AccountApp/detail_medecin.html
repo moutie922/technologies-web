@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ medecin }}{% endblock %}
+{% block content %}
+<p><a href="{% url 'list_medecin' %}">← Tous les médecins</a></p>
+<h1>{{ medecin }}</h1>
+<p class="subtitle">Fiche du médecin</p>
+
+<div class="card">
+  <h2>Informations</h2>
+  <dl class="info">
+    <dt>Nom</dt><dd>{{ medecin.last_name }}</dd>
+    <dt>Prénom</dt><dd>{{ medecin.first_name }}</dd>
+    <dt>N° d'inscription à l'ordre</dt><dd>{{ medecin.license_number }}</dd>
+    <dt>Téléphone</dt><dd>{{ medecin.phone }}</dd>
+    <dt>E-mail</dt><dd>{{ medecin.email|default:"—" }}</dd>
+    <dt>Spécialités</dt>
+    <dd>
+      {% for specialty in medecin.specialties.all %}
+        <span class="tag">{{ specialty.name }}</span>
+      {% empty %}
+        <span class="empty">Aucune spécialité</span>
+      {% endfor %}
+    </dd>
+  </dl>
+</div>
+
+<h2>Rendez-vous ({{ rendez_vous|length }})</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Date</th><th>Patient</th><th>Durée</th><th>Statut</th></tr></thead>
+    <tbody>
+      {% for rdv in rendez_vous %}
+        <tr>
+          <td>{{ rdv.appointment_date|date:"d/m/Y H:i" }}</td>
+          <td>{{ rdv.patient }}</td>
+          <td>{{ rdv.duration_minutes }} min</td>
+          <td>{% include "AppointmentApp/_statut.html" %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="empty">Aucun rendez-vous.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

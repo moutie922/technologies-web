@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if object %}Modifier le rendez-vous{% else %}Prendre un rendez-vous{% endif %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'mes_rdv' patient.id %}">← Mes rendez-vous</a></p>
+{% if object %}
+  <h1>Modifier le rendez-vous</h1>
+  <p class="subtitle">{{ patient }} — avec {{ object.doctor }}. Seuls la date et le motif sont modifiables.</p>
+{% else %}
+  <h1>Prendre un rendez-vous</h1>
+  <p class="subtitle">Pour {{ patient }}. Le rendez-vous sera créé « En attente ».</p>
+{% endif %}
+
+<div class="card">
+  <form method="post" class="rdv" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <div class="actions">
+      <button type="submit" class="btn btn-primary">Enregistrer</button>
+      <a class="btn" href="{% url 'mes_rdv' patient.id %}">Annuler la saisie</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
